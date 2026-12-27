@@ -17,9 +17,10 @@ Website repo: [awadhehossain/Salah-Tracker](https://github.com/awadhehossain/Sal
   - The back button closes dialogs and menus first, then leaves the app.
   - Haptic feedback on every tick.
 - **Works offline.** Fonts and code are bundled with the app, and Firestore caches your data and syncs when you're back online.
-- **Everything else from the website:** year and month picker, calendar and list views, streaks, heatmap, stats, Hijri date, the 3D sky, and guest mode.
+- **Weekly, monthly and yearly reports.** Open **Reports** from the top bar or the progress card. **Share PDF** creates the report and opens Android's share sheet, so you can save it to Drive or Files, send it on WhatsApp, or print it.
+- **Everything else from the website:** year and month picker, calendar and list views, streaks, heatmap, stats, reports, Hijri date, the 3D sky, and guest mode.
 
-**Stack:** React 19 · TypeScript · Vite · Three.js · Firebase Auth + Cloud Firestore · Capacitor 9 (`@capacitor-firebase/authentication`, `local-notifications`, `geolocation`, `haptics`, `app`, `splash-screen`)
+**Stack:** React 19 · TypeScript · Vite · Three.js · Firebase Auth + Cloud Firestore · Capacitor 9 (`@capacitor-firebase/authentication`, `local-notifications`, `geolocation`, `haptics`, `app`, `splash-screen`, `filesystem`, `share`) · jsPDF
 
 ---
 
@@ -119,6 +120,18 @@ In Android Studio:
 | The app shows "This device" instead of "Synced" | `.env.local` was missing when you ran `npm run android`. Fill it in and run the command again. |
 | No notifications | Check that notifications are allowed: Android Settings → Apps → Salah Tracker → Notifications. Also see the battery note above. |
 | Notifications arrive a bit late | Tap **Allow precise timing** in Prayer time settings → Reminders. |
+| Gradle sync says `incompatible version (AGP 9.4.1) of the Android Gradle plugin` | Your Android Studio is too old for this project. Update it (☰ → **Help → Check for Updates**), or build from the command line instead (see below). |
+| `adb devices` shows an empty list | Use a data cable (some only charge), set the phone's USB mode to **File transfer**, and check that **USB debugging** is on. Or install the APK by copying it to the phone (see below). |
+
+### Build the APK from the command line (no Android Studio needed)
+
+```cmd
+cd android
+set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
+gradlew.bat assembleDebug
+```
+
+If Android Studio is installed somewhere else (for example `D:\Android Studio`), point `JAVA_HOME` at the `jbr` folder inside it. The APK appears at `android\app\build\outputs\apk\debug\app-debug.apk`. Copy it to the phone and open it to install, or run `gradlew.bat installDebug` with the phone connected.
 
 ## Scripts
 

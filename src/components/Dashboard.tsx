@@ -10,6 +10,7 @@ import { useTrackerData } from '../hooks/useTrackerData'
 import { useClock, useToday } from '../hooks/useClock'
 import { usePrayerTimes } from '../hooks/usePrayerTimes'
 import { useReminders } from '../hooks/useReminders'
+import { useBackHandler } from '../hooks/useBackHandler'
 import { onReminderAction, type ReminderAction } from '../lib/reminders'
 import { isNative } from '../lib/platform'
 import { computeTimes } from '../lib/prayerTimes'
@@ -22,6 +23,7 @@ import { MonthView, type MonthViewMode } from './MonthView'
 import { StatsPanel } from './StatsPanel'
 import { YearHeatmap } from './YearHeatmap'
 import { PrayerTimesDialog } from './PrayerTimesDialog'
+import { ReportsDialog } from './ReportsDialog'
 import { ImportBanner } from './ImportBanner'
 import { Toast, type ToastMsg } from './Toast'
 import { Logo } from './icons'
@@ -87,6 +89,14 @@ export function Dashboard({ auth, theme, onToggleTheme, onTodayMask, onCelebrate
   const firstDay = useMemo(() => localeFirstDay(), [])
   const [toast, setToast] = useState<ToastMsg | null>(null)
   const [ptOpen, setPtOpen] = useState(false)
+  const [reportsOpen, setReportsOpen] = useState(false)
+  const [reportYears, setReportYears] = useState<number[]>([])
+  const needReportYears = useCallback(
+    (ys: number[]) => setReportYears((prev) => (prev.join(',') === ys.join(',') ? prev : ys)),
+    [],
+  )
+  const closeReports = useCallback(() => setReportsOpen(false), [])
+  useBackHandler(reportsOpen, closeReports)
 
   const notify = useCallback((text: string, tone: ToastMsg['tone'] = 'info') => setToast({ id: Date.now(), text, tone }), [])
   const { clearError } = auth
@@ -99,7 +109,7 @@ export function Dashboard({ auth, theme, onToggleTheme, onTodayMask, onCelebrate
 
   const { data, getMask, setMask, pending } = useTrackerData(
     store,
-    [year, today.y, today.y - 1, selected.y],
+    [year, today.y, today.y - 1, selected.y, ...reportYears],
     (msg) => notify(msg, 'error'),
   )
   const pt = usePrayerTimes(selected)
@@ -287,6 +297,7 @@ export function Dashboard({ auth, theme, onToggleTheme, onTodayMask, onCelebrate
         onSignIn={isFirebaseConfigured && !auth.user ? auth.signInWithGoogle : undefined}
         onSignOut={auth.signOutUser}
         signInBusy={auth.busy}
+        onOpenReports={() => setReportsOpen(true)}
       />
       <main className="dash">
         {cloud && <ImportBanner store={cloud} onDone={(msg, ok) => notify(msg, ok ? 'success' : 'error')} />}
@@ -359,6 +370,7 @@ export function Dashboard({ auth, theme, onToggleTheme, onTodayMask, onCelebrate
               best={best}
               yearDone={yStats.done}
               yearPossible={yStats.possible}
+              onOpenReports={() => setReportsOpen(true)}
             />
             <YearHeatmap year={year} month={month} days={yearDays} today={today} firstDay={firstDay} onMonth={setMonth} />
           </aside>
@@ -393,6 +405,15 @@ export function Dashboard({ auth, theme, onToggleTheme, onTodayMask, onCelebrate
         onRelocate={pt.requestLocation}
         reminders={reminders.supported ? reminders : undefined}
         onTurnOnReminders={() => void turnOnReminders()}
+      />
+      <ReportsDialog
+        open={reportsOpen}
+        onClose={closeReports}
+        data={data}
+        today={today}
+        firstDay={firstDay}
+        userName={auth.user?.displayName}
+        onNeedYears={needReportYears}
       />
       <Toast toast={shownToast} onDone={clearToast} />
     </div>

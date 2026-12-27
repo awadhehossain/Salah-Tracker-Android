@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { User } from 'firebase/auth'
-import { Cloud, CloudOff, HardDrive, LogOut, Moon, RefreshCw, Sun } from 'lucide-react'
+import { Cloud, CloudOff, FileChartColumn, HardDrive, LogOut, Moon, RefreshCw, Sun } from 'lucide-react'
 import { GoogleIcon, Logo } from './icons'
 import type { Theme } from '../hooks/useTheme'
 import { useBackHandler } from '../hooks/useBackHandler'
@@ -30,9 +30,10 @@ interface Props {
   onSignIn?: () => void
   onSignOut?: () => void
   signInBusy?: boolean
+  onOpenReports?: () => void
 }
 
-export function TopBar({ theme, onToggleTheme, user, mode, pending, onSignIn, onSignOut, signInBusy }: Props) {
+export function TopBar({ theme, onToggleTheme, user, mode, pending, onSignIn, onSignOut, signInBusy, onOpenReports }: Props) {
   const online = useOnline()
   return (
     <header className="topbar">
@@ -54,6 +55,11 @@ export function TopBar({ theme, onToggleTheme, user, mode, pending, onSignIn, on
       </a>
       <div className="topbar-right">
         {mode && <SyncPill mode={mode} pending={!!pending} online={online} />}
+        {onOpenReports && (
+          <button className="icon-btn" onClick={onOpenReports} aria-label="Reports" title="Weekly, monthly and yearly reports">
+            <FileChartColumn size={18} />
+          </button>
+        )}
         <button
           className="icon-btn"
           onClick={onToggleTheme}

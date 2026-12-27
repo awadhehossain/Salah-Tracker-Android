@@ -1,4 +1,4 @@
-import { Flame, Star, Target, Trophy, Lightbulb } from 'lucide-react'
+import { FileChartColumn, Flame, Star, Target, Trophy, Lightbulb } from 'lucide-react'
 import { PRAYERS } from '../lib/prayers'
 import { MONTHS } from '../lib/dates'
 import { pct, type MonthStats } from '../lib/stats'
@@ -11,6 +11,7 @@ interface Props {
   best: number
   yearDone: number
   yearPossible: number
+  onOpenReports?: () => void
 }
 
 function insight(stats: MonthStats): string {
@@ -51,11 +52,19 @@ function Ring({ value }: { value: number }) {
   )
 }
 
-export function StatsPanel({ year, month, stats, streak, best, yearDone, yearPossible }: Props) {
+export function StatsPanel({ year, month, stats, streak, best, yearDone, yearPossible, onOpenReports }: Props) {
   const monthPct = pct(stats.done, stats.possible)
   return (
     <section className="card stats-card" aria-labelledby="stats-title">
-      <h2 id="stats-title">Your progress</h2>
+      <div className="stats-head">
+        <h2 id="stats-title">Your progress</h2>
+        {onOpenReports && (
+          <button className="btn ghost sm" onClick={onOpenReports}>
+            <FileChartColumn size={16} />
+            Reports
+          </button>
+        )}
+      </div>
       <div className="ring-wrap">
         <div className="ring-box">
           <Ring value={monthPct} />

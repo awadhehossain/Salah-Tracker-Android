@@ -2091,3 +2091,359 @@ html.is-native select {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ----- Reports ----- */
+
+.stats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-tile.missed svg {
+  color: var(--danger);
+}
+
+.reports-dialog {
+  width: min(660px, calc(100% - 20px));
+  max-height: calc(100dvh - 24px - var(--sa-top, 0px) - var(--sa-bottom, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.reports-dialog .dialog-body {
+  gap: 18px;
+  padding-bottom: 0;
+}
+
+.rep-kinds {
+  display: flex;
+  width: 100%;
+}
+
+.rep-kinds button {
+  flex: 1;
+  justify-content: center;
+  height: 36px;
+  font-size: 14px;
+}
+
+.rep-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rep-period {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+
+.rep-period b {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rep-period span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.rep-period .link-btn {
+  font-size: 13.5px;
+  padding: 0;
+}
+
+.rep-loading {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.rep-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.rep-summary-text {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.rep-big {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rep-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.rep-change.up {
+  color: var(--ok);
+  background: color-mix(in oklab, var(--ok) 13%, transparent);
+}
+
+.rep-change.down {
+  color: var(--danger);
+  background: color-mix(in oklab, var(--danger) 12%, transparent);
+}
+
+.rep-tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.rep-tiles .stat-tile b {
+  font-size: 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Week: a 7 × 5 grid of dots, one column per day. */
+.rep-week {
+  display: grid;
+  grid-template-columns: auto repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.rep-week-names,
+.rep-week-day {
+  display: grid;
+  grid-template-rows: 38px repeat(5, 26px);
+  align-items: center;
+}
+
+.rep-week-names span {
+  padding-right: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rep-week-day {
+  justify-items: center;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.rep-week-label {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+
+.rep-week-label b {
+  font-size: 13px;
+}
+
+.rep-week-label small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rep-week-day i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--c) 45%, transparent);
+}
+
+.rep-week-day i.is-done {
+  border-color: var(--c);
+  background: var(--c);
+}
+
+.rep-week-day.is-future {
+  opacity: 0.45;
+}
+
+.rep-week-day.is-future i {
+  border-color: var(--cell-empty);
+}
+
+/* Month and year: bar charts. */
+.rep-chart {
+  margin-top: 12px;
+}
+
+.rep-chart-bars,
+.rep-chart-labels {
+  display: grid;
+  gap: 3px;
+}
+
+.rep-chart-bars {
+  height: 130px;
+  align-items: end;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rep-chart.is-year .rep-chart-bars {
+  gap: 8px;
+  height: 150px;
+}
+
+.rep-chart-bars span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.rep-chart-bars i {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  transition: height 0.5s var(--ease);
+}
+
+.rep-chart-bars em {
+  margin-bottom: 3px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rep-chart-labels span {
+  padding-top: 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rep-chart-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rep-prayer-bars li {
+  grid-template-columns: 70px minmax(0, 1fr) 92px;
+}
+
+.rep-insights {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rep-insights li {
+  display: flex;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.rep-insights svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.rep-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 -22px;
+  padding: 14px 22px calc(16px + var(--sa-bottom, 0px));
+  border-top: 1px solid var(--border);
+  background: var(--surface-strong);
+}
+
+.rep-status {
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .reports-dialog .dialog-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .rep-actions {
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .rep-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rep-week-names span {
+    font-size: 11px;
+    padding-right: 4px;
+  }
+
+  .rep-week-day i {
+    width: 13px;
+    height: 13px;
+  }
+
+  .rep-chart-bars {
+    gap: 2px;
+  }
+
+  .rep-chart.is-year .rep-chart-bars {
+    gap: 4px;
+  }
+
+  .rep-chart.is-year .rep-chart-bars em {
+    font-size: 9.5px;
+  }
+
+  .rep-prayer-bars li {
+    grid-template-columns: 62px minmax(0, 1fr) 84px;
+    font-size: 13px;
+  }
+
+  .rep-actions .btn {
+    flex: none;
+  }
+}
+
+.rep-week-day.is-today {
+  outline: 1.5px dashed color-mix(in oklab, var(--accent) 55%, transparent);
+  outline-offset: -1.5px;
+}
+
+.rep-chart-bars span.is-today i {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 3px,
+    color-mix(in oklab, var(--accent) 45%, transparent) 3px 6px
+  );
+}
